@@ -134,13 +134,10 @@ function initMonaco() {
 
     window.MonacoEnvironment = {
       getWorkerUrl() {
-        const base = 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/';
-        return URL.createObjectURL(new Blob([
-          `self.MonacoEnvironment={baseUrl:'${base}'};importScripts('${base}vs/base/worker/workerMain.js');`,
-        ], { type: 'text/javascript' }));
+        return '/vendor/monaco/vs/base/worker/workerMain.js';
       },
     };
-    require.config({ paths: { vs: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs' } });
+    require.config({ paths: { vs: '/vendor/monaco/vs' } });
     require(['vs/editor/editor.main'], () => {
       if (settled) return;
       settled = true;
@@ -491,14 +488,14 @@ const SRCDOC_PREFIX = `<!DOCTYPE html>
 <script type="importmap">
 {
   "imports": {
-    "react": "https://esm.sh/react@18.3.1",
-    "react/jsx-runtime": "https://esm.sh/react@18.3.1/jsx-runtime",
-    "react-dom": "https://esm.sh/react-dom@18.3.1",
-    "react-dom/client": "https://esm.sh/react-dom@18.3.1/client"
+    "react": "/vendor/esm/react@18.3.1.mjs",
+    "react/jsx-runtime": "/vendor/esm/react@18.3.1__jsx-runtime.mjs",
+    "react-dom": "/vendor/esm/react-dom@18.3.1.mjs",
+    "react-dom/client": "/vendor/esm/react-dom@18.3.1__client.mjs"
   }
 }
 <\/script>
-<script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.26.4/babel.min.js"><\/script>
+<script src="/vendor/babel.min.js"><\/script>
 </head>
 <body>
 <div id="root"></div>

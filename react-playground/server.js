@@ -142,12 +142,48 @@ const MIME = {
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.ico': 'image/x-icon',
+  '.woff': 'font/woff',
   '.woff2': 'font/woff2',
+  '.ttf': 'font/ttf',
   '.map': 'application/json',
 };
 
+// 本地化第三方资源别名（避免依赖公网 CDN）
+const VENDOR_ALIASES = [
+  { prefix: '/vendor/monaco/', dir: path.join(ROOT, 'node_modules', 'monaco-editor', 'min') },
+  { prefix: '/vendor/babel.min.js', file: path.join(ROOT, 'node_modules', '@babel', 'standalone', 'babel.min.js') },
+];
+
+function serveFile(res, filePath) {
+  fs.readFile(filePath, (err, data) => {
+    if (err) {
+      res.writeHead(404);
+      res.end('Not Found');
+      return;
+    }
+    const ext = path.extname(filePath).toLowerCase();
+    res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
+    res.end(data);
+  });
+}
+
 function serveStatic(req, res, pathname) {
   let rel = decodeURIComponent(pathname);
+
+  // vendor 别名：monaco / babel 直接映射到 node_modules
+  for (const alias of VENDOR_ALIASES) {
+    if (rel === alias.prefix || rel.startsWith(alias.prefix)) {
+      if (alias.file) return serveFile(res, alias.file);
+      const target = path.normalize(path.join(alias.dir, rel.slice(alias.prefix.length)));
+      if (!target.startsWith(alias.dir)) {
+        res.writeHead(403);
+        res.end('Forbidden');
+        return;
+      }
+      return serveFile(res, target);
+    }
+  }
+
   if (rel === '/' || rel === '') rel = '/index.html';
   const filePath = path.normalize(path.join(PUBLIC_DIR, rel));
   if (!filePath.startsWith(PUBLIC_DIR)) {
