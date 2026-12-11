@@ -1,0 +1,68 @@
+.app {
+  min-height: 100vh;
+  background: #f0f4f8;
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  padding: 32px 20px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+header h1 { font-size: 22px; color: #1a202c; }
+
+header button {
+  padding: 8px 18px;
+  background: #3182ce;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+header button:disabled { opacity: 0.6; cursor: default; }
+
+.state { text-align: center; padding: 48px 0; color: #718096; }
+.state.error { color: #e53e3e; }
+
+.user-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+.user-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 14px 18px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.user-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #61dafb, #3182ce);
+  color: #fff;
+  font-weight: 700;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.name { font-weight: 600; color: #1a202c; }
+.meta { font-size: 12px; color: #718096; margin-top: 2px; }

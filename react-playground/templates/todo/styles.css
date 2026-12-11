@@ -1,0 +1,102 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, #232526, #414345);
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  padding: 24px;
+}
+
+.card {
+  width: 420px;
+  max-width: 100%;
+  background: #fff;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.card h1 { font-size: 22px; margin-bottom: 18px; color: #333; }
+
+.add-todo { display: flex; gap: 10px; margin-bottom: 14px; }
+
+.add-todo input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.add-todo input:focus { border-color: #61dafb; }
+
+.add-todo button {
+  padding: 10px 20px;
+  background: #20232a;
+  color: #61dafb;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.filters { display: flex; gap: 8px; margin-bottom: 12px; }
+
+.filters button {
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid #e0e0e0;
+  background: #fff;
+  color: #666;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.filters button.active {
+  background: #20232a;
+  border-color: #20232a;
+  color: #61dafb;
+}
+
+.list { list-style: none; }
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 4px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.todo-item label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  flex: 1;
+}
+
+.todo-item input { accent-color: #20232a; width: 16px; height: 16px; }
+
+.todo-item .text { color: #333; font-size: 14px; transition: color 0.15s; }
+
+.todo-item.done .text { color: #aaa; text-decoration: line-through; }
+
+.todo-item .remove {
+  border: none;
+  background: transparent;
+  color: #ccc;
+  cursor: pointer;
+  font-size: 13px;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.todo-item .remove:hover { color: #f14c4c; background: #fff0f0; }
+
+.empty { text-align: center; color: #bbb; padding: 24px 0; font-size: 14px; }
+
+.footer { margin-top: 14px; text-align: center; color: #999; font-size: 12px; }

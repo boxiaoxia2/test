@@ -1,0 +1,16 @@
+{
+  "projects": [
+    {
+      "id": "mxj0913u3e72a1",
+      "name": "我的第一个项目",
+      "template": "react-starter",
+      "files": {
+        "App.jsx": "import { useState } from 'react';\n\nexport default function App() {\n  const [count, setCount] = useState(0);\n\n  return (\n    <div className=\"app\">\n      <div className=\"logo\">⚛</div>\n      <h1>欢迎使用 ReactForge</h1>\n      <p className=\"tip\">\n        编辑左侧 <code>App.jsx</code>，保存后预览会自动刷新\n      </p>\n      <button className=\"counter\" onClick={() => setCount(count + 1)}>\n        点击计数：{count}\n      </button>\n      <p className=\"hint\">支持 JSX / TSX、多文件导入、CSS、npm 包</p>\n    </div>\n  );\n}\n",
+        "index.js": "import React from 'react';\nimport { createRoot } from 'react-dom/client';\nimport App from './App';\nimport './styles.css';\n\ncreateRoot(document.getElementById('root')).render(<App />);\n",
+        "styles.css": ".app {\n  min-height: 100vh;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 16px;\n  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);\n  color: #fff;\n  font-family: -apple-system, \"PingFang SC\", \"Microsoft YaHei\", sans-serif;\n}\n\n.logo {\n  font-size: 64px;\n  animation: spin 12s linear infinite;\n}\n\n@keyframes spin {\n  from { transform: rotate(0deg); }\n  to { transform: rotate(360deg); }\n}\n\n.app h1 {\n  font-size: 28px;\n  font-weight: 700;\n}\n\n.tip {\n  color: #9fd8ef;\n}\n\n.tip code {\n  background: rgba(255, 255, 255, 0.15);\n  padding: 2px 8px;\n  border-radius: 4px;\n}\n\n.counter {\n  margin-top: 8px;\n  padding: 12px 28px;\n  font-size: 16px;\n  font-weight: 600;\n  color: #0f2027;\n  background: #61dafb;\n  border: none;\n  border-radius: 999px;\n  cursor: pointer;\n  transition: transform 0.15s, box-shadow 0.15s;\n}\n\n.counter:hover {\n  transform: translateY(-2px);\n  box-shadow: 0 8px 24px rgba(97, 218, 251, 0.4);\n}\n\n.counter:active {\n  transform: translateY(0);\n}\n\n.hint {\n  margin-top: 12px;\n  font-size: 12px;\n  color: rgba(255, 255, 255, 0.45);\n}\n"
+      },
+      "createdAt": 1796994705882,
+      "updatedAt": 1796994705882
+    }
+  ]
+}

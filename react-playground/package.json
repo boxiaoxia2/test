@@ -1,0 +1,10 @@
+{
+  "name": "reactforge",
+  "version": "1.0.0",
+  "description": "在线 React 全栈编程开发平台（浏览器内编写 / 转译 / 运行 React 应用）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "MIT"
+}
